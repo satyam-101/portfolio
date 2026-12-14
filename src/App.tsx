@@ -57,7 +57,6 @@ function App() {
   const [active, setActive] = useState("home");
   const [soundOn, setSoundOn] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [visitorCount, setVisitorCount] = useState<number | null>(null);
 
   const jumpTo = (id: string) => {
     setActive(id);
@@ -79,38 +78,6 @@ function App() {
       setSoundOn(false);
     }
   };
-
-  useEffect(() => {
-    const SESSION_KEY = "satyam_portfolio_visited";
-
-    const updateCounter = async () => {
-      try {
-        const hasVisited = sessionStorage.getItem(SESSION_KEY);
-
-        const endpoint = hasVisited
-          ? "https://abacus.jasoncameron.dev/get/satyam-portfolio/visits"
-          : "https://abacus.jasoncameron.dev/hit/satyam-portfolio/visits";
-
-        const response = await fetch(endpoint);
-
-        if (!response.ok) {
-          throw new Error("Counter request failed");
-        }
-
-        const data = await response.json();
-
-        setVisitorCount(data.value);
-
-        if (!hasVisited) {
-          sessionStorage.setItem(SESSION_KEY, "true");
-        }
-      } catch (error) {
-        console.error("Visitor counter error:", error);
-      }
-    };
-
-    updateCounter();
-  }, []);
 
   return (
     <main className="desktop">
@@ -279,11 +246,7 @@ function App() {
 
         <footer className="footer">
           <div className="flower-strip">✿　❀　✿　❁　✿</div>
-          <div className="visitor">You are visitor{" "}
-            <strong>
-              #{String(visitorCount ?? 0).padStart(6, "0")}
-            </strong>
-          </div>
+          
           <p>Made with <span className="heart">♥</span> and probably too much coffee.　© 2026 Satyam Singh</p>
           <div className="footer-status"><span className="online-dot" /> Online · Thanks for stopping by!</div>
         </footer>
