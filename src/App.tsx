@@ -268,7 +268,7 @@ function App() {
               <WindowTitle>~/find-me-around-the-web</WindowTitle>
               <div className="window-body social-grid">
                 {socials.map(({ label, href, icon: Icon }) => (
-                  <a className="social-card" href={href} key={label} target={href.startsWith("mailto:") ? "satyamsingh20p@gmail.com" : "_blank"} rel="noreferrer" onClick={playClickSound}>
+                  <a className="social-card" href={href} key={label} target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer" onClick={playClickSound}>
                     <Icon size={19} /><span>{label}</span><ArrowUpRight size={13} />
                   </a>
                 ))}
