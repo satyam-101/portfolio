@@ -226,8 +226,8 @@ function App() {
               <WindowTitle>~/resume</WindowTitle>
               <div className="window-body resume-body">
                 <div className="pdf-icon"><FileText /><b>PDF</b></div>
-                <div className="resume-copy"><a href="../public/satyam_resume.pdf" target="_blank" rel="noreferrer" onClick={playClickSound}>View My Resume.pdf <ArrowUpRight size={14} /></a><small>Last updated: December 2026 </small></div>
-                <a className="win-button download-button" href="../public/satyam_resume.pdf" download>Download <ArrowDown size={16} /></a>
+                <div className="resume-copy"><a href="/satyam_resume.pdf" target="_blank" rel="noreferrer" onClick={playClickSound}>View My Resume.pdf <ArrowUpRight size={14} /></a><small>Last updated: December 2026 </small></div>
+                <a className="win-button download-button" href="/satyam_resume.pdf" download onClick={playClickSound}>Download <ArrowDown size={16}  /></a>
               </div>
             </section>
 
